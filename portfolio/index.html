@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Romina — Análisis de Datos</title>
+<meta name="description" content="Portfolio de Romina Buigues: análisis de datos, Business Intelligence y apps a medida para comercio y hostelería.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDEAE1;
+    --paper-white:#F7F5EF;
+    --ink:#1F2421;
+    --teal:#0F6659;
+    --stamp:#B23A2E;
+    --muted:#8C8676;
+    --line:#C9C3B2;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    padding:48px 16px 80px;
+    line-height:1.5;
+  }
+  .wrap{max-width:640px; margin:0 auto;}
+  a{color:inherit;}
+
+  .back{display:inline-block; font-family:'Space Mono',monospace; font-size:12px; text-decoration:none; color:var(--muted); margin-bottom:28px;}
+  .back:hover{color:var(--teal);}
+
+  /* Header */
+  header{
+    text-align:center;
+    margin-bottom:40px;
+  }
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:'Space Mono',monospace;
+    font-size:clamp(28px,6vw,42px);
+    font-weight:700;
+    letter-spacing:-0.01em;
+    margin-bottom:12px;
+  }
+  header p{
+    color:var(--muted);
+    font-size:15px;
+    max-width:420px;
+    margin:0 auto;
+  }
+  .skills-strip{
+    margin-top:28px;
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:var(--ink);
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px 0;
+  }
+  .skills-strip span{
+    padding:0 12px;
+    border-right:1px solid var(--line);
+  }
+  .skills-strip span:last-child{border-right:none;}
+
+  /* Índice tipo ticket */
+  .index{
+    margin-top:32px;
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+  }
+  .index a{
+    text-decoration:none;
+    border:1px solid var(--ink);
+    padding:4px 10px;
+    transition:background .15s, color .15s;
+  }
+  .index a:hover{background:var(--ink); color:var(--paper-white);}
+
+  /* Section label */
+  .section-label{
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:48px 0 20px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    scroll-margin-top:24px;
+  }
+  .section-label::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+
+  /* Receipt card */
+  .receipt{
+    background:var(--paper-white);
+    box-shadow:0 1px 2px rgba(31,36,33,0.06), 0 12px 28px rgba(31,36,33,0.08);
+    padding:32px 28px 28px;
+    position:relative;
+    margin-bottom:44px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .receipt:hover{
+    transform:translateY(-3px) rotate(-0.3deg);
+    box-shadow:0 2px 4px rgba(31,36,33,0.08), 0 18px 36px rgba(31,36,33,0.12);
+  }
+  .receipt::before, .receipt::after{
+    content:'';
+    position:absolute;
+    left:0; right:0;
+    height:10px;
+    background-image: radial-gradient(circle at 10px 5px, var(--paper) 5px, transparent 5.5px);
+    background-size: 20px 10px;
+    background-repeat: repeat-x;
+  }
+  .receipt::before{ top:-5px; }
+  .receipt::after{ bottom:-5px; transform:rotate(180deg); }
+
+  .r-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    color:var(--muted);
+    letter-spacing:0.05em;
+    margin-bottom:6px;
+  }
+  .r-title{
+    font-family:'Space Mono',monospace;
+    font-weight:700;
+    font-size:19px;
+    margin-bottom:4px;
+  }
+  .r-sub{
+    color:var(--muted);
+    font-size:13.5px;
+    margin-bottom:20px;
+  }
+  .dashed{
+    border-top:1px dashed var(--line);
+    margin:18px 0;
+  }
+  .r-line{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    font-size:13.5px;
+    padding:6px 0;
+  }
+  .r-line .desc{color:var(--ink);}
+  .r-line .val{
+    font-family:'Space Mono',monospace;
+    color:var(--teal);
+    white-space:nowrap;
+    font-size:12.5px;
+  }
+  .r-tech{
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    color:var(--muted);
+    letter-spacing:0.04em;
+    margin-top:14px;
+  }
+  .r-total{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    font-family:'Space Mono',monospace;
+    font-weight:700;
+    font-size:14px;
+    margin-top:16px;
+    padding-top:14px;
+    border-top:1px solid var(--ink);
+  }
+  .r-total span:last-child{text-align:right;}
+
+  .r-foot{
+    margin-top:22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .barcode{
+    flex:1;
+    height:34px;
+    background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px, transparent 6px 9px, var(--ink) 9px 12px, transparent 12px 14px);
+    opacity:0.85;
+  }
+  .btn{
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-decoration:none;
+    background:var(--teal);
+    color:var(--paper-white);
+    padding:9px 14px;
+    white-space:nowrap;
+    transition:background .15s;
+  }
+  .btn:hover{background:var(--ink);}
+  .stamp{
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.1em;
+    color:var(--stamp);
+    border:2px solid var(--stamp);
+    padding:5px 10px;
+    transform:rotate(-4deg);
+    white-space:nowrap;
+    opacity:0.9;
+  }
+
+  /* Offer / CTA ticket */
+  .footer-ticket{
+    background:var(--ink);
+    color:var(--paper-white);
+    padding:32px 28px;
+    text-align:center;
+    margin-bottom:44px;
+  }
+  .footer-ticket .section-label-alt{
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--paper);
+    opacity:0.7;
+    margin-bottom:14px;
+  }
+  .footer-ticket h2{
+    font-family:'Space Mono',monospace;
+    font-size:22px;
+    margin-bottom:12px;
+  }
+  .footer-ticket p{
+    color:#C9C3B2;
+    font-size:14px;
+    max-width:420px;
+    margin:0 auto 20px;
+  }
+  .footer-ticket .date-tag{
+    display:inline-block;
+    background:var(--stamp);
+    color:var(--paper-white);
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    padding:3px 10px;
+    transform:rotate(-2deg);
+    margin-bottom:18px;
+  }
+
+  /* Contacto */
+  .contact{text-align:center;}
+  .contact .r-title{margin-bottom:8px;}
+  .contact p{
+    font-size:14.5px;
+    color:var(--ink);
+    max-width:420px;
+    margin:0 auto 22px;
+  }
+  .contact-links{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    max-width:360px;
+    margin:0 auto;
+  }
+  .contact-links a{
+    display:flex;
+    justify-content:space-between;
+    font-family:'Space Mono',monospace;
+    font-size:12.5px;
+    text-decoration:none;
+    border-bottom:1px dashed var(--line);
+    padding:6px 0;
+  }
+  .contact-links a span:last-child{color:var(--teal);}
+  .contact-links a:hover span:last-child{color:var(--stamp);}
+  .thanks{
+    margin-top:26px;
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--teal);
+  }
+
+  @media (max-width:480px){
+    .receipt{padding:26px 18px 22px;}
+    .r-head{flex-direction:column; gap:2px;}
+    .r-line{font-size:13px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .receipt, .receipt:hover{transition:none; transform:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <a class="back" href="/">← rominabuigues.es</a>
+    <div class="eyebrow">Ticket Nº 001 · Portfolio</div>
+    <h1>ROMINA BUIGUES</h1>
+    <p>Convierto datos de negocio — ventas, stock, caducidades — en reportes claros y automáticos. Basado en experiencia real gestionando una tienda, no en teoría.</p>
+    <div class="skills-strip">
+      <span>PYTHON</span><span>SQL</span><span>POWER BI</span><span>EXCEL / BIG DATA</span><span>APIS</span>
+    </div>
+    <nav class="index">
+      <a href="#tienda">TIENDA</a>
+      <a href="#negocios">NEGOCIOS</a>
+      <a href="#personales">PERSONALES</a>
+      <a href="#contacto">CONTACTO</a>
+    </nav>
+  </header>
+
+  <!-- ===================== TIENDA ===================== -->
+  <div class="section-label" id="tienda">Herramientas para tienda</div>
+
+  <!-- 01 Caducidades -->
+  <div class="receipt">
+    <div class="r-head"><span>RETAIL · TIENDA</span><span>PROYECTO 01</span></div>
+    <div class="r-title">Control de Caducidades</div>
+    <div class="r-sub">App web (PWA) para gestión de vencimientos y pérdida de producto en tienda</div>
+    <div class="dashed"></div>
+    <div class="r-line"><span class="desc">Avisos de caducan hoy, a 15 y a 25 días</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Alta de productos con escáner de código de barras</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Análisis de pérdidas, reducciones y tasa de rescate</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Exportación a Excel y PDF, funciona sin conexión</span><span class="val">✓ INCL.</span></div>
+    <div class="r-tech">PWA · JAVASCRIPT · OFFLINE</div>
+    <div class="r-total"><span>PROBLEMA RESUELTO</span><span>MENOS PÉRDIDA DE STOCK</span></div>
+    <div class="r-foot">
+      <div class="barcode"></div>
+      <a class="btn" href="https://roabuigues82-eng.github.io/cadu/" target="_blank" rel="noopener">VER DEMO →</a>
+    </div>
+  </div>
+
+  <!-- 02 Albaranes -->
+  <div class="receipt">
+    <div class="r-head"><span>RETAIL · TIENDA</span><span>PROYECTO 02</span></div>
+    <div class="r-title">Cotejo de Albaranes</div>
+    <div class="r-sub">App móvil para comprobar la mercancía recibida contra el albarán</div>
+    <div class="dashed"></div>
+    <div class="r-line"><span class="desc">Importa albaranes en PDF o Excel, varios a la vez</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Marcado por toque, escáner o código escrito</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Progreso en tiempo real y lista de pendientes</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Diferencias de cantidad y precio con su importe</span><span class="val">✓ INCL.</span></div>
+    <div class="r-tech">PWA · SHEETJS · ZXING</div>
+    <div class="r-total"><span>PROBLEMA RESUELTO</span><span>RECEPCIÓN SIN ERRORES</span></div>
+    <div class="r-foot">
+      <div class="barcode"></div>
+      <a class="btn" href="https://roabuigues82-eng.github.io/control-albaranes/" target="_blank" rel="noopener">VER DEMO →</a>
+    </div>
+  </div>
+
+  <!-- 03 Agenda -->
+  <div class="receipt">
+    <div class="r-head"><span>RETAIL · TIENDA</span><span>PROYECTO 03</span></div>
+    <div class="r-title">Agenda de Tienda</div>
+    <div class="r-sub">Agenda de trabajo para tareas, citas, promociones y reducciones</div>
+    <div class="dashed"></div>
+    <div class="r-line"><span class="desc">Comparación con el año anterior</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Alertas de tareas y promociones</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Exportación a calendario e impresión</span><span class="val">✓ INCL.</span></div>
+    <div class="r-tech">PWA · JAVASCRIPT</div>
+    <div class="r-total"><span>PROBLEMA RESUELTO</span><span>TODO EN UN SOLO SITIO</span></div>
+    <div class="r-foot">
+      <div class="barcode"></div>
+      <a class="btn" href="https://roabuigues82-eng.github.io/Mi-agenda-laboral/" target="_blank" rel="noopener">VER DEMO →</a>
+    </div>
+  </div>
+
+  <!-- 04 Plano -->
+  <div class="receipt">
+    <div class="r-head"><span>RETAIL · TIENDA</span><span>PROYECTO 04</span></div>
+    <div class="r-title">Plano de Tienda</div>
+    <div class="r-sub">Plano interactivo para repartir las familias de producto por metros de pared</div>
+    <div class="dashed"></div>
+    <div class="r-line"><span class="desc">Plano que se toca y se arrastra</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Reparto editable por metros de pared</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Modo claro y oscuro</span><span class="val">✓ INCL.</span></div>
+    <div class="r-tech">HTML · CSS · JAVASCRIPT</div>
+    <div class="r-total"><span>PROBLEMA RESUELTO</span><span>IMPLANTACIÓN VISUAL</span></div>
+    <div class="r-foot">
+      <div class="barcode"></div>
+      <span class="stamp">USO INTERNO</span>
+    </div>
+  </div>
+
+  <!-- 05 Vacaciones -->
+  <div class="receipt">
+    <div class="r-head"><span>EQUIPO · RR. HH.</span><span>PROYECTO 05</span></div>
+    <div class="r-title">Vacaciones del Equipo</div>
+    <div class="r-sub">App para que el equipo elija sus vacaciones sin solapes y de forma anónima</div>
+    <div class="dashed"></div>
+    <div class="r-line"><span class="desc">Acceso por nombre y PIN personal</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Días ocupados visibles sin saber de quién son</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Validación automática de las reglas de vacaciones</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Hoja de control y aviso por correo a la encargada</span><span class="val">✓ INCL.</span></div>
+    <div class="r-tech">GOOGLE SHEETS · APPS SCRIPT</div>
+    <div class="r-total"><span>PROBLEMA RESUELTO</span><span>CERO SOLAPES</span></div>
+    <div class="r-foot">
+      <div class="barcode"></div>
+      <span class="stamp">USO INTERNO</span>
+    </div>
+  </div>
+
+  <!-- ===================== NEGOCIOS ===================== -->
+  <div class="section-label" id="negocios">Productos para negocios</div>
+
+  <!-- 06 DailySnap -->
+  <div class="receipt">
+    <div class="r-head"><span>CLIENTE · RESTAURANTE</span><span>PROYECTO 06</span></div>
+    <div class="r-title">DailySnap</div>
+    <div class="r-sub">Registro diario de ventas por ticket, con Excel trimestral para la gestoría</div>
+    <div class="dashed"></div>
+    <div class="r-line"><span class="desc">Escaneo de tickets por cámara (OCR)</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Desglose efectivo / tarjeta / otros</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Cálculo de IVA: 4 %, 10 %, 21 % o sin IVA</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Excel trimestral con bases, cuotas y totales</span><span class="val">✓ INCL.</span></div>
+    <div class="r-tech">REACT · TESSERACT.JS · SHEETJS · SUPABASE</div>
+    <div class="r-total"><span>PROBLEMA RESUELTO</span><span>CIERRE DE CAJA SIN PAPELEO</span></div>
+    <div class="r-foot">
+      <div class="barcode"></div>
+      <a class="btn" href="https://roabuigues82-eng.github.io/Registro-mensual/" target="_blank" rel="noopener">VER DEMO →</a>
+    </div>
+  </div>
+
+  <!-- 07 Freelance -->
+  <div class="receipt">
+    <div class="r-head"><span>SERVICIOS · FREELANCE</span><span>PROYECTO 07</span></div>
+    <div class="r-title">Web Freelance</div>
+    <div class="r-sub">Mis servicios de análisis de datos para comercio, hostelería y turismo</div>
+    <div class="dashed"></div>
+    <div class="r-line"><span class="desc">Cuadros de mando en Power BI</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Informes automáticos y alertas</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Apps a medida para el negocio</span><span class="val">✓ INCL.</span></div>
+    <div class="r-total"><span>ZONA</span><span>COMUNITAT VALENCIANA</span></div>
+    <div class="r-foot">
+      <div class="barcode"></div>
+      <a class="btn" href="https://rominabuigues.es" target="_blank" rel="noopener">VISITAR WEB →</a>
+    </div>
+  </div>
+
+  <!-- ===================== PERSONALES ===================== -->
+  <div class="section-label" id="personales">Proyectos personales</div>
+
+  <!-- 08 RoBalance -->
+  <div class="receipt">
+    <div class="r-head"><span>SALUD · DEPORTE</span><span>PROYECTO 08</span></div>
+    <div class="r-title">RoBalance</div>
+    <div class="r-sub">App en español para entrenar fuerza y seguir el progreso</div>
+    <div class="dashed"></div>
+    <div class="r-line"><span class="desc">Rutina del día y registro de series</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Gráficas de progreso con 1RM estimado</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Seguimiento de peso y medidas</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Calorías y proteína con platos españoles</span><span class="val">✓ INCL.</span></div>
+    <div class="r-tech">PWA · JAVASCRIPT</div>
+    <div class="r-total"><span>PROBLEMA RESUELTO</span><span>PROGRESO MEDIBLE</span></div>
+    <div class="r-foot">
+      <div class="barcode"></div>
+      <a class="btn" href="https://robalance.rominabuigues.es" target="_blank" rel="noopener">VER APP →</a>
+    </div>
+  </div>
+
+  <!-- 09 Juego -->
+  <div class="receipt">
+    <div class="r-head"><span>OCIO · VIDEOJUEGO</span><span>PROYECTO 09</span></div>
+    <div class="r-title">Hasta el Refugio</div>
+    <div class="r-sub">Videojuego de supervivencia para móvil, hecho en el navegador</div>
+    <div class="dashed"></div>
+    <div class="r-line"><span class="desc">Mapa en la oscuridad iluminado por una linterna</span><span class="val">✓ INCL.</span></div>
+    <div class="r-line"><span class="desc">Joystick táctil y modo sigilo</span><span class="val">✓ INCL.</span></div>
+    <div class="r-tech">HTML5 CANVAS · JAVASCRIPT</div>
+    <div class="r-total"><span>RESULTADO</span><span>A JUGAR</span></div>
+    <div class="r-foot">
+      <div class="barcode"></div>
+      <a class="btn" href="https://roabuigues82-eng.github.io/juego/" target="_blank" rel="noopener">JUGAR →</a>
+    </div>
+  </div>
+
+  <!-- ===================== PRÓXIMO ===================== -->
+  <div class="footer-ticket">
+    <div class="section-label-alt">Próximo en caja</div>
+    <div class="date-tag">ENERO 2027</div>
+    <h2>Agentic Analytics</h2>
+    <p>Empiezo a formarme en agentes de IA que consultan los datos, los analizan y generan informes y alertas por su cuenta. El siguiente paso: de los reportes automáticos a análisis que se hacen solos.</p>
+  </div>
+
+  <!-- ===================== CONTACTO ===================== -->
+  <div class="section-label" id="contacto">Contacto</div>
+  <div class="receipt contact">
+    <div class="r-title">¿Hablamos?</div>
+    <p>¿Tienes alguna duda o pregunta sobre mis proyectos, o te apetece intercambiar ideas? Escríbeme, estaré encantada de hablar contigo.</p>
+    <div class="contact-links">
+      <a href="mailto:rb@rominabuigues.es"><span>EMAIL</span><span>rb@rominabuigues.es</span></a>
+      <a href="https://www.linkedin.com/in/romina-buigues-82b726122" target="_blank" rel="noopener"><span>LINKEDIN</span><span>romina-buigues →</span></a>
+      <a href="https://github.com/roabuigues82-eng" target="_blank" rel="noopener"><span>GITHUB</span><span>roabuigues82-eng →</span></a>
+      <a href="https://rominabuigues.es" target="_blank" rel="noopener"><span>WEB</span><span>rominabuigues.es →</span></a>
+    </div>
+    <div class="thanks">Gracias por su visita — vuelva pronto</div>
+  </div>
+
+</div>
+</body>
+</html>
